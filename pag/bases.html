@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Conversor de Bases</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #ffff66;
+}
+
+.contenedor{
+    width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 3px solid green;
+    background: white;
+}
+
+h2{
+    text-align: center;
+    color: green;
+}
+
+label{
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input, select, button{
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+#resultado{
+    margin-top: 15px;
+    padding: 10px;
+    background: #90EE90;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>CONVERSOR DE BASES</h2>
+
+    <label>Base Origen</label>
+    <select id="baseOrigen">
+        <option value="2">Binario</option>
+        <option value="8">Octal</option>
+        <option value="10" selected>Decimal</option>
+        <option value="16">Hexadecimal</option>
+    </select>
+
+    <label>Número</label>
+    <input type="text" id="numero">
+
+    <label>Base Destino</label>
+    <select id="baseDestino">
+        <option value="2">Binario</option>
+        <option value="8">Octal</option>
+        <option value="10">Decimal</option>
+        <option value="16" selected>Hexadecimal</option>
+    </select>
+
+    <button onclick="convertir()">CALCULAR</button>
+
+    <div id="resultado">Resultado: </div>
+</div>
+
+<script>
+function convertir() {
+    let numero = document.getElementById("numero").value;
+    let origen = parseInt(document.getElementById("baseOrigen").value);
+    let destino = parseInt(document.getElementById("baseDestino").value);
+
+    try {
+        let decimal = parseInt(numero, origen);
+
+        if (isNaN(decimal)) {
+            throw "Error";
+        }
+
+        let resultado = decimal.toString(destino).toUpperCase();
+
+        document.getElementById("resultado").innerHTML =
+            "Resultado: " + resultado;
+
+    } catch {
+        document.getElementById("resultado").innerHTML =
+            "Número no válido para la base seleccionada";
+    }
+}
+</script>
+
+</body>
+</html>
